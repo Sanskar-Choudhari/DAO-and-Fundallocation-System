@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* slate-50 */
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 234 89% 48%; /* Strong professional indigo */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 234 89% 48%;
+
+    --radius: 0.5rem;
+
+    --success: 142.1 76.2% 36.3%; /* clear emerald */
+    --success-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222.2 84% 4.9%;
+
+    --glass: 0 0% 100% / 0.8;
+    --glass-border: 214.3 31.8% 91.4%;
+    --glow-primary: 234 89% 48% / 0.1;
+    --glow-accent: 262 83% 58% / 0.1;
+
+    --sidebar-background: 0 0% 100%; /* solid white for strict clarity */
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 234 89% 48%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 234 89% 48%;
+  }
+
+  .dark {
+    /* If dark mode is ever explicitly toggled, use standard high-contrast darks rather than murky purples */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217.2 91.2% 59.8%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    /* Retaining class name for backwards compatibility, but redefining as a clean solid card */
+    @apply bg-card border border-border shadow-sm;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-primary/30 hover:shadow-md transition-all duration-300;
+  }
+
+  .text-gradient-primary {
+    @apply text-primary font-bold;
+    /* Removed confusing text gradients for better text legibility */
+  }
+
+  .gradient-border {
+    @apply border border-border;
+    /* Removed pseudo-element borders that mess with layout and contrast */
+  }
+
+  /* Nullified distracting animations for a mature UI */
+  .glow-primary {
+    @apply border border-primary/20 bg-primary/5;
+  }
+  .glow-accent {
+    @apply border border-accent/20 bg-accent/5;
+  }
+  .animate-pulse-glow {
+    /* Keeping the class but reducing it to standard pulse */
+    @apply animate-pulse;
+  }
+  .animate-float {
+    @apply transition-transform;
+  }
+}

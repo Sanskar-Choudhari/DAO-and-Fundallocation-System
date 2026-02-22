@@ -1,0 +1,41 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "/home/sanskar/Desktop/Code Lite 2.0/civic-pulse-dao-main (2) (Copy)/blockchain/contracts/CivicPulseVoting.sol": {
+      "lastModificationDate": 1771729794597,
+      "contentHash": "2bb23cb9a4ce5fec31a89cac60601785",
+      "sourceName": "contracts/CivicPulseVoting.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "CivicPulseVoting"
+      ]
+    }
+  }
+}
