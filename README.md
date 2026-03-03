@@ -1,73 +1,75 @@
-# Welcome to your Lovable project
+# Civic Pulse DAO
 
-## Project info
+A DAO-based community grievance and fund allocation system. This project utilizes blockchain technology for secure, transparent governance and fund management, while incorporating a robust Node.js/Express backend and a modern React (Vite) frontend.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Features
 
-## How can I edit this code?
+- **Decentralized Governance**: Community members can raise grievances, propose solutions, and vote on community issues.
+- **Fund Allocation Treasury**: Funds are securely managed and allocated via voting and milestones on the blockchain.
+- **Citizen Registry**: Sybil resistance implemented through simulated Aadhaar hash verification.
+- **AI Integration**: Features AI-powered summaries and issue analysis using Google Gemini APIs.
 
-There are several ways of editing your application.
+## Technologies Used
 
-**Use Lovable**
+- **Frontend**: React, Vite, TypeScript, Tailwind CSS, shadcn-ui, ethers.js
+- **Backend**: Node.js, Express, MongoDB, Google Gemini API
+- **Blockchain**: Solidity, Hardhat
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Project Structure
 
-Changes made via Lovable will be committed automatically to this repo.
+- `/src/` - Frontend React application with UI components, pages, and Web3 integration.
+- `/backend/` - Node.js and Express REST API, handling external integrations and database connections.
+- `/blockchain/` - Solidity smart contracts, test suites, deployment scripts, and Hardhat configuration.
 
-**Use your preferred IDE**
+## Setup Instructions
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
+- [Node.js](https://nodejs.org/) and npm installed
+- [MetaMask](https://metamask.io/) or another Web3 Wallet extension
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 1. Blockchain Setup
+Navigate to the blockchain directory, install dependencies, compile, and deploy the smart contracts to a local network.
+```bash
+cd blockchain
+npm install
+npx hardhat compile
+npx hardhat node
+```
 
-Follow these steps:
+# In a separate terminal or split pane, deploy the contracts
+cd blockchain
+npx hardhat run scripts/deploy.js --network localhost
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 2. Backend Setup
+Navigate to the backend directory, install dependencies, and start the server.
+```bash
+cd backend
+npm install
+npm run dev
+```
+Ensure you have a MongoDB instance running and configure the connection string in `backend/config/db.js` if necessary.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 3. Frontend Setup
+Navigate to the frontend directory, install dependencies, and start the development server.
+```bash
+cd src
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Usage
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1.  **Access the App**: Open your browser and navigate to `http://localhost:5173` (or the port indicated by the Vite dev server).
+2.  **Connect Wallet**: Click on the "Connect Wallet" button in the top-right corner and follow the prompts in MetaMask to connect your account.
+3.  **Interact**: Use the navigation menu to access different features such as the Dashboard, Grievance Portal, and Treasury.
 
-**Use GitHub Codespaces**
+## Smart Contracts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The core smart contracts are located in the `blockchain/contracts/` directory:
+- `CivicPulseDAO.sol`: The main contract managing governance and funds.
+- `CitizenRegistry.sol`: Handles citizen verification and Sybil resistance.
+- `Treasury.sol`: Manages fund allocation and milestone tracking.
 
-## What technologies are used for this project?
+## License
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+ISC
